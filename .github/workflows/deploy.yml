@@ -26,6 +26,9 @@ jobs:
           unzip -q *-web-*.zip -d temp_extract
           INDEX_DIR=$(dirname "$(find temp_extract -name 'index.html' | head -n 1)")
           cp -r "$INDEX_DIR"/* public/
+          if [ -d "public/snippets" ] && [ -d "public/app" ]; then
+            cp -r public/snippets public/app/
+          fi
           touch public/.nojekyll
 
       - name: Setup Pages
